@@ -1,7 +1,18 @@
 import EventsSection from "./EventsSection.jsx";
-import NewsSection from "./NewsSection.jsx";
-import UpdatesSection from "./UpdatesSection.jsx";
 import SectionHeading from "./SectionHeading.jsx";
+import {
+  BlogSection,
+  ConductAndPrivacySections,
+  ContactSection,
+  FAQSection,
+  InaugurationSection,
+  JoinSection,
+  LearningSection,
+  ProjectsAndGallerySection,
+  TeamSection,
+  TimelineSection,
+} from "./CommunitySections.jsx";
+import { SITE } from "../data/site.js";
 
 const VALUES = [
   {
@@ -30,13 +41,6 @@ const VALUES = [
   },
 ];
 
-const VOICES = [
-  ["Learn cloud by doing.", "HANDS-ON / AWS SKILL BUILDER"],
-  ["Build an idea into a working project.", "MAKE / EXPERIMENT / SHIP"],
-  ["Share knowledge. Learn from each other.", "PEER LEARNING / COMMUNITY"],
-  ["Your next idea can start here.", "AWS STUDENT BUILDER GROUP"],
-];
-
 export default function HomePage() {
   return (
     <>
@@ -44,7 +48,7 @@ export default function HomePage() {
         <div className="section-wrap">
           <div className="hero-top">
             <div className="hero-kicker">
-              <i className="live-dot" /> student cloud community
+              <i className="live-dot" /> {SITE.tagline}
             </div>
             <div className="hero-index mono">PPG / AWS</div>
           </div>
@@ -56,23 +60,23 @@ export default function HomePage() {
                 <span className="outline">what’s next.</span>
               </h1>
               <p>
-                AWS Student Builder Group at PPG Institute of Technology.
+                {SITE.groupName} at {SITE.collegeName}.
                 Learn cloud skills, explore AWS, and build projects together.
               </p>
               <div className="hero-actions">
-                <a className="button-dark" href="#join">
-                  Start building <span aria-hidden="true">↗</span>
+                <a className="button-dark" href={SITE.registrationUrl} target="_blank" rel="noreferrer">
+                  Join the group <span aria-hidden="true">↗</span>
                 </a>
-                <a className="button-light" href="#about">
-                  About the group <span aria-hidden="true">↓</span>
+                <a className="button-light" href="#inauguration">
+                  View inauguration <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
             <div className="hero-art reveal delay-2">
-              <img src="/sbg-mark.svg" alt="AWS Student Builder Group mark" />
+              <img src="/aws-sbg-logo.jpeg" alt={`${SITE.groupName} logo`} />
               <div className="hero-note">
                 <strong>LEARN / BUILD / SHARE</strong>
-                AWS Student Builder Group
+                {SITE.groupName}
                 <br />
                 PPG Institute of Technology
               </div>
@@ -83,6 +87,8 @@ export default function HomePage() {
           <i /> keep scrolling <i />
         </div>
       </section>
+
+      <InaugurationSection />
 
       <section className="manifesto" id="about">
         <div className="section-wrap">
@@ -98,12 +104,18 @@ export default function HomePage() {
           </div>
           <div className="manifesto-foot reveal delay-1">
             <p>
-              AWS Student Builder Group brings students together to explore
-              cloud technology, develop practical skills, and make ideas real
-              through hands-on projects at PPG Institute of Technology.
+              {SITE.mission}
             </p>
-            <div className="stamp">AWS STUDENT BUILDER GROUP / PPGIT</div>
+            <div className="stamp">
+              <span>{SITE.vision}</span>
+              <span>{SITE.officialProgramme}</span>
+            </div>
           </div>
+          <div className="about-timeline">
+            <div className="eyebrow">Our beginning</div>
+            <TimelineSection />
+          </div>
+          <p className="college-intro">{SITE.collegeIntroduction}</p>
         </div>
       </section>
 
@@ -192,30 +204,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <NewsSection />
+      <LearningSection />
       <EventsSection />
-      <UpdatesSection />
+      <TeamSection />
+      <BlogSection />
 
-      <section className="voices section-pad">
-        <div className="section-wrap">
-          <SectionHeading
-            eyebrow="06 / builder mindset"
-            title={<>Learn it.<br />Build it.</>}
-            description="Explore, experiment, and grow your cloud skills one project at a time."
-          />
-          <div className="voices-grid reveal delay-1">
-            {VOICES.map(([quote, attribution], index) => (
-              <article
-                className={`voice ${index === 1 || index === 2 ? "voice-small" : ""}`}
-                key={quote}
-              >
-                <blockquote>{quote}</blockquote>
-                <p>{attribution}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProjectsAndGallerySection />
+      <FAQSection />
+      <JoinSection />
+      <ConductAndPrivacySections />
+      <ContactSection />
 
       <section className="join" id="join">
         <div className="section-wrap">
@@ -242,6 +240,15 @@ export default function HomePage() {
                 </a>
                 <a className="join-link" href="https://docs.aws.amazon.com/" target="_blank" rel="noreferrer">
                   <span>Browse AWS documentation</span><span aria-hidden="true">↗</span>
+                </a>
+                <a className="join-link" href={SITE.registrationUrl} target="_blank" rel="noreferrer">
+                  <span>Join the founding community</span><span aria-hidden="true">↗</span>
+                </a>
+                <a className="join-link" href="https://www.linkedin.com/company/aws-sbg-at-ppgit?u" target="_blank" rel="noreferrer">
+                  <span>Follow us on LinkedIn</span><span aria-hidden="true">↗</span>
+                </a>
+                <a className="join-link" href="https://github.com/AWS-SBG-PPG" target="_blank" rel="noreferrer">
+                  <span>Explore us on GitHub</span><span aria-hidden="true">↗</span>
                 </a>
                 <a className="join-link" href="#events">
                   <span>See upcoming group events</span><span aria-hidden="true">↓</span>

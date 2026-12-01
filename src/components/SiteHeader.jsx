@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SITE } from "../data/site.js";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,12 +12,12 @@ export default function SiteHeader() {
           className="nav-mark"
           href="#top"
           onClick={closeMenu}
-          aria-label="AWS Student Builder Group home"
+          aria-label={`${SITE.groupName} home`}
         >
-          <img src="/sbg-mark.svg" alt="" />
+          <img src="/aws-sbg-logo.jpeg" alt="" />
           <span className="nav-name">
-            AWS Student Builder Group
-            <span>PPG Institute of Technology</span>
+            {SITE.groupName}
+            <span>{SITE.collegeName}</span>
           </span>
         </a>
         <nav
@@ -24,24 +25,32 @@ export default function SiteHeader() {
           aria-label="Main navigation"
         >
           <a href="#about" onClick={closeMenu}>
-            About us
+            About
           </a>
-          <a href="#build" onClick={closeMenu}>
-            What we build
+          <a href="#learn" onClick={closeMenu}>
+            Learn
           </a>
           <a href="#events" onClick={closeMenu}>
             Events
           </a>
-          <a href="#updates" onClick={closeMenu}>
-            Updates
+          <a href="#team" onClick={closeMenu}>
+            Team
           </a>
-          <a href="#ai-news" onClick={closeMenu}>
-            News
+          <a href="#blog" onClick={closeMenu}>
+            Blog
           </a>
           <a className="nav-cta" href="#join" onClick={closeMenu}>
             Get involved <span aria-hidden="true">↗</span>
           </a>
         </nav>
+        <button
+          className="nav-search"
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("open-site-search"))}
+          aria-label="Search the website (Control or Command K)"
+        >
+          Search <kbd>⌘K</kbd>
+        </button>
         <button
           className="menu-toggle"
           type="button"

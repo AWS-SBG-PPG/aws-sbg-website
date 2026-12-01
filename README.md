@@ -1,21 +1,103 @@
-# AWS Student Builder Group
+# AWS Student Builder Group — PPG Institute of Technology
 
-React and Vite frontend for the AWS Student Builder Group at PPG Institute of Technology.
+Responsive React + Vite website for the newly formed student group. The
+existing visual design is preserved; the new sections use the site's current
+palette and typography. Events, team members, and posts are local data, so
+unannounced activities are shown as coming soon rather than presented as past
+events.
 
-## Development
+## Run locally
 
 ```sh
-npm install
+cd aws-sbg-website
+npm ci
 npm run dev
 ```
 
-Create a production build with `npm run build`, or preview it with
-`npm run preview`.
+Create and preview a production build:
 
-The homepage reads its events, community updates, and AI news from the site API:
+```sh
+npm run build
+npm run preview
+```
 
-- `GET /api/events` returns `{ "events": [] }`
-- `GET /api/updates` returns `{ "updates": [] }`
-- `GET /api/ai-news?limit=9` returns `{ "items": [], "hasMore": false }`
+## Update site content
 
-The API service must be available at the same origin when running the site.
+- Replace launch placeholders, inauguration details, the registration URL,
+  group contacts, social URLs, and approved college copy in
+  `src/data/site.js`.
+- Add only confirmed events to `src/data/events.js`. Each event should include
+  a unique `id`, an ISO 8601 `date`, a `title`, and optional `description`,
+  `venue`, `online`, `tags`, and `registrationUrl` values.
+- Replace the two leadership records in `src/data/site.js`; edit the roster in
+  `src/data/team.js` when adding other members. Use consented photos and
+  approved social links.
+- Add welcome/blog entries in `src/data/posts.js` with a unique `slug`, title,
+  excerpt, reading time, tags, and original article paragraphs in `body`.
+- Add approved photo records to `src/data/gallery.js` with `src`, descriptive
+  `alt` text, and an optional `caption`; the gallery lightbox is enabled as
+  soon as photos are added.
+- Set an approved Google Maps embed URL in `src/data/site.js` when the college
+  location is confirmed.
+- The website logo and favicon are in `public/aws-sbg-logo.jpeg`. Keep an
+  original group mark; do not use AWS branding without authorization.
+- Update the CSS variables near the top of `src/styles.css` to change the
+  palette. The current light/purple UI is intentionally retained.
+
+## Forms and integrations
+
+The join, contact, newsletter, and project forms perform browser-side required
+field, email, URL, and length validation and include honeypot fields. They send
+JSON to these same-origin endpoints:
+
+- `POST /api/join`
+- `POST /api/contact`
+- `POST /api/newsletter`
+- `POST /api/projects`
+
+`backend/submissions.mjs` is a server-side API Gateway/Lambda handler with
+request-size limits and field validation. Route the four paths above to this
+handler. `backend/submission-adapter.mjs` intentionally returns an explicit
+503 until an approved Sheets, DynamoDB, or SES adapter is configured. Before
+collecting personal information, add API Gateway throttling and spam
+protection, configure a specific allowed origin, and implement the chosen
+storage/delivery adapter. Until configured, the forms report that delivery is
+unavailable; they do not show a false success message. Do not store credentials
+in frontend code.
+
+Run the API handler's validation tests with `npm test`.
+
+## SEO and launch checklist
+
+- Set `publicBaseUrl` in `src/data/site.js` or configure the
+  `VITE_SITE_URL` build environment variable to the final HTTPS website origin.
+  The production build then emits `sitemap.xml` and `robots.txt`. Without a
+  confirmed domain, those files are intentionally not generated.
+- Update the page title, description, social preview image, college location,
+  legal/privacy wording, and map link when approved details are available.
+- Replace every `REPLACE ME` value, check the LinkedIn/other social URLs, and
+  confirm event date, local time zone, venue, agenda, membership cost, and
+  registration destination.
+- No analytics or tracking is enabled by default.
+
+## Deploy to AWS Amplify Hosting
+
+The repository-root `amplify.yml` builds the Vite app in `aws-sbg-website` and
+publishes its `dist` directory.
+
+1. Push the repository to a Git provider and choose **New app → Host web app**
+   in AWS Amplify.
+2. Select the repository and branch. Amplify will detect the root
+   `amplify.yml`; verify the app root is `aws-sbg-website`.
+3. Add `VITE_SITE_URL` in the Amplify build environment variables before the
+   first production build.
+4. Deploy, then use **Domain management** to attach the approved custom domain
+   and enable HTTPS.
+5. Connect the form endpoints to a separately deployed backend and configure
+   the necessary Amplify rewrites before enabling the forms for real users.
+
+## Accessibility
+
+The site supports keyboard navigation, visible focus, native FAQ disclosure
+controls, labeled form fields, responsive layouts, and reduced-motion
+preferences. Verify contrast and content with the college before launch.

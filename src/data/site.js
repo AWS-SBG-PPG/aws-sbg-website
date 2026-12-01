@@ -1,0 +1,118 @@
+export const SITE = {
+  groupName: "AWS Student Builder Group",
+  collegeName: "PPG Institute of Technology",
+  publicBaseUrl: "",
+  location: "REPLACE ME: City, State",
+  mapEmbedUrl: "",
+  tagline: "Learn. Build. Ship on AWS.",
+  officialProgramme: "REPLACE ME: Confirm official programme or affiliation",
+  collegeIntroduction: "REPLACE ME: Add an approved college introduction.",
+  mission:
+    "Make cloud learning approachable through peer learning, guided practice, and student-led building.",
+  vision:
+    "Grow a welcoming campus community where students learn, build, and share cloud skills.",
+  registrationUrl: "https://chat.whatsapp.com/CUrGcZZq9Ll2WnjEKvtYVP",
+  inauguration: {
+    date: "",
+    venue: "To be announced",
+    agenda: [],
+  },
+  contacts: {
+    email: "REPLACE ME: Contact email",
+    lead: {
+      name: "REPLACE ME: Group lead",
+      role: "Group lead",
+      image: "/sbg-mark.svg",
+    },
+    faculty: {
+      name: "REPLACE ME: Faculty coordinator",
+      role: "Faculty coordinator — REPLACE ME: Designation",
+      image: "/sbg-mark.svg",
+    },
+  },
+  socials: [
+    {
+      label: "WhatsApp",
+      href: "https://chat.whatsapp.com/CUrGcZZq9Ll2WnjEKvtYVP",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/aws-sbg-at-ppgit?u",
+    },
+    { label: "GitHub", href: "https://github.com/AWS-SBG-PPG" },
+    { label: "Instagram", href: "" },
+    { label: "X", href: "" },
+  ],
+};
+
+export const PILLARS = [
+  {
+    title: "Cloud fundamentals",
+    description: "Build a practical understanding of cloud concepts and AWS services.",
+  },
+  {
+    title: "Serverless",
+    description: "Explore event-driven applications and managed cloud services.",
+  },
+  {
+    title: "Generative AI",
+    description: "Learn about generative AI workflows, including Amazon Bedrock.",
+  },
+  {
+    title: "Certifications",
+    description: "Find a learning path for AWS certification preparation.",
+  },
+  {
+    title: "Hackathons",
+    description: "Collaborate on future build challenges and student showcases.",
+  },
+  {
+    title: "Open source",
+    description: "Practice building in public and contributing to shared projects.",
+  },
+];
+
+export const ROADMAP = [
+  {
+    stage: "Beginner",
+    description: "Start with cloud concepts, terminology, and guided hands-on learning.",
+  },
+  {
+    stage: "Cloud Practitioner",
+    description: "Explore the foundational AWS Cloud Practitioner learning path.",
+    link: "https://skillbuilder.aws/",
+  },
+  {
+    stage: "Associate",
+    description: "Choose an associate-level path that matches your goals and experience.",
+    link: "https://docs.aws.amazon.com/",
+  },
+];
+
+export const FAQS = [
+  {
+    question: "Who can join?",
+    answer:
+      "Students interested in cloud technology are welcome to connect. Confirm any membership eligibility requirements with the group coordinators.",
+  },
+  {
+    question: "Is it free to join?",
+    answer:
+      "REPLACE ME: Confirm whether membership or activities have any fees before launch.",
+  },
+  {
+    question: "Do I need prior experience?",
+    answer:
+      "You can start learning cloud fundamentals without prior AWS experience. Bring your curiosity and learn at your own pace.",
+  },
+  {
+    question: "How do I get AWS credits and certifications?",
+    answer:
+      "Credits and certification exam benefits depend on the relevant AWS programs and eligibility rules. Check official AWS resources for current details.",
+  },
+];
+
+export const TIMELINE = [
+  { title: "Group founded", description: "The student group begins its journey at PPG Institute of Technology." },
+  { title: "Inauguration", description: "Date and venue will be announced soon." },
+];
