@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { handler, validateSubmission } from "./submissions.mjs";
+import { POST as vercelJoin } from "../api/join.mjs";
 
 test("valid join submissions pass server-side validation", () => {
   assert.equal(validateSubmission("join", {
@@ -41,4 +42,26 @@ test("valid submissions fail explicitly until a delivery adapter is configured",
   });
   assert.equal(result.statusCode, 503);
   assert.match(JSON.parse(result.body).error, /not configured/);
+});
+
+test("Vercel function route forwards validated join requests", async () => {
+  const preflight = await vercelJoin(new Request("https://site.test/api/join", {
+    method: "OPTIONS",
+  }));
+  assert.equal(preflight.status, 204);
+  assert.equal(await preflight.text(), "");
+
+  const result = await vercelJoin(new Request("https://site.test/api/join", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      name: "Student",
+      email: "student@example.edu",
+      rollNumber: "PPG-001",
+      department: "Engineering",
+      year: "1",
+    }),
+  }));
+  assert.equal(result.status, 503);
+  assert.match((await result.json()).error, /not configured/);
 });

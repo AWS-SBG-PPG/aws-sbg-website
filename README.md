@@ -55,10 +55,12 @@ JSON to these same-origin endpoints:
 - `POST /api/newsletter`
 - `POST /api/projects`
 
-`backend/submissions.mjs` is a server-side API Gateway/Lambda handler with
-request-size limits and field validation. Route the four paths above to this
-handler. `backend/submission-adapter.mjs` intentionally returns an explicit
-503 until an approved Sheets, DynamoDB, or SES adapter is configured. Before
+`backend/submissions.mjs` contains the server-side validation core and
+API-Gateway-compatible handler; the Vercel `api/*.mjs` functions adapt the
+same handler to Vercel's Web Request/Response interface. Both enforce
+request-size limits and field validation. `backend/submission-adapter.mjs`
+intentionally returns an explicit 503 until an approved Sheets, DynamoDB, or
+SES adapter is configured. Before
 collecting personal information, add API Gateway throttling and spam
 protection, configure a specific allowed origin, and implement the chosen
 storage/delivery adapter. Until configured, the forms report that delivery is
@@ -79,6 +81,25 @@ Run the API handler's validation tests with `npm test`.
   confirm event date, local time zone, venue, agenda, membership cost, and
   registration destination.
 - No analytics or tracking is enabled by default.
+
+## Deploy to Vercel
+
+The Vercel project configuration is in `vercel.json`. This repository contains
+an unrelated root-level `package.json`, so set the Vercel **Root Directory** to
+`aws-sbg-website` when importing the repository. Vercel will then use the
+site's lockfile, build command, and `dist` output directory. The Vercel
+functions under `api/` expose the join, contact, newsletter, and project
+endpoints; the SPA rewrite deliberately excludes `/api/*`.
+
+1. Import the repository in Vercel and set **Root Directory** to
+   `aws-sbg-website`.
+2. Keep the Vite framework preset and the settings from `vercel.json`
+   (`npm ci`, `npm run build`, output `dist`).
+3. Set `VITE_SITE_URL` to the production HTTPS origin. Set `ALLOWED_ORIGIN` to
+   the same origin when configuring the form API.
+4. Deploy and test the homepage, an unknown path (404), and each `/api/*`
+   endpoint. The API intentionally responds that delivery is not configured
+   until `backend/submission-adapter.mjs` is connected to an approved provider.
 
 ## Deploy to AWS Amplify Hosting
 
