@@ -15,11 +15,11 @@ export default function EventsSection() {
     <section className="events section-pad" id="events">
       <div className="section-wrap">
         <SectionHeading
-          eyebrow="05 / field notes"
-          title={<>Put it<br />on the<br />calendar.</>}
+          eyebrow="Community events"
+          title={<>Group events</>}
           description="Meet fellow builders, share projects, and learn together at AWS Student Builder Group events."
         />
-        <div className="event-filters" role="group" aria-label="Filter events">
+        {EVENTS.length > 0 && <div className="event-filters" role="group" aria-label="Filter events">
           {["upcoming", "past"].map((item) => (
             <button
               className={`news-filter ${filter === item ? "active" : ""}`}
@@ -31,11 +31,11 @@ export default function EventsSection() {
               {item}
             </button>
           ))}
-        </div>
+        </div>}
         {visibleEvents.length === 0 ? (
           <p className="news-empty">
             {filter === "upcoming"
-              ? "Our first events will be announced after the inauguration. Join the community to hear when registration opens."
+              ? "No upcoming events are scheduled. Join the group for updates."
               : "Past events and recaps will appear here after the group’s first activities."}
           </p>
         ) : (

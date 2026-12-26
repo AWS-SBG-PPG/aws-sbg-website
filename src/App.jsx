@@ -57,7 +57,7 @@ export default function App() {
               },
               sameAs: SITE.socials.filter((social) => social.href).map((social) => social.href),
             },
-            ...TEAM.filter((person) => person.name && !person.name.startsWith("REPLACE ME")).map((person) => ({
+            ...TEAM.map((person) => ({
               "@type": "Person",
               name: person.name,
               jobTitle: person.role,

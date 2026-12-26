@@ -1,9 +1,12 @@
 export const SITE = {
   groupName: "AWS Student Builder Group",
   collegeName: "PPG Institute of Technology",
+  builderUrl: "https://builder.aws.com/",
+  builderSignInUrl: "https://profile.aws.amazon.com/",
   publicBaseUrl: "",
-  location: "REPLACE ME: City, State",
-  mapEmbedUrl: "",
+  collegeLogo: "/ppgit.png",
+  location: "Coimbatore, Tamil Nadu 641035",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=PPG+Institute+of+Technology+Coimbatore+Tamil+Nadu+641035",
   tagline: "Learn. Build. Ship on AWS.",
   officialProgramme: "REPLACE ME: Confirm official programme or affiliation",
   collegeIntroduction: "REPLACE ME: Add an approved college introduction.",
@@ -18,7 +21,7 @@ export const SITE = {
     agenda: [],
   },
   contacts: {
-    email: "REPLACE ME: Contact email",
+    email: "",
     lead: {
       name: "REPLACE ME: Group lead",
       role: "Group lead",
@@ -26,7 +29,7 @@ export const SITE = {
     },
     faculty: {
       name: "REPLACE ME: Faculty coordinator",
-      role: "Faculty coordinator — REPLACE ME: Designation",
+      role: "Faculty coordinator",
       image: "/sbg-mark.svg",
     },
   },
@@ -98,7 +101,7 @@ export const FAQS = [
   {
     question: "Is it free to join?",
     answer:
-      "REPLACE ME: Confirm whether membership or activities have any fees before launch.",
+      "Please ask the group coordinators about membership fees and any costs for specific events.",
   },
   {
     question: "Do I need prior experience?",

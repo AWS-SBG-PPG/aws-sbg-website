@@ -59,6 +59,8 @@ export function InaugurationSection() {
   }, [timestamp]);
 
   const agenda = SITE.inauguration.agenda;
+  if (!Number.isFinite(timestamp)) return null;
+
   const calendarHref = SITE.inauguration.date
     ? `data:text/calendar;charset=utf-8,${encodeURIComponent(
         [
@@ -160,9 +162,8 @@ export function LearningSection() {
         </p>
       </div>
       <div className="pillar-grid">
-        {PILLARS.map((pillar, index) => (
+        {PILLARS.map((pillar) => (
           <article className="pillar-card" key={pillar.title}>
-            <span className="value-number">{String(index + 1).padStart(2, "0")}</span>
             <h3>{pillar.title}</h3>
             <p>{pillar.description}</p>
           </article>
@@ -171,9 +172,8 @@ export function LearningSection() {
       <div className="roadmap">
         <h3 className="eyebrow">A suggested learning roadmap</h3>
         <div className="roadmap-list">
-          {ROADMAP.map((item, index) => (
+          {ROADMAP.map((item) => (
             <article className="roadmap-step" key={item.stage}>
-              <span className="value-number">0{index + 1}</span>
               <div>
                 <h4>{item.stage}</h4>
                 <p>{item.description}</p>
@@ -192,6 +192,7 @@ export function LearningSection() {
 }
 
 export function TeamSection() {
+  if (!TEAM.length) return null;
   return (
     <Section id="team" className="team-section">
       <div className="section-heading">
@@ -200,7 +201,7 @@ export function TeamSection() {
           <h2>Meet the<br />builders.</h2>
         </div>
         <p className="heading-aside">
-          Leadership details will be updated once names and roles are confirmed.
+          Meet the people who coordinate workshops and support student projects.
         </p>
       </div>
       <div className="team-grid">
@@ -262,8 +263,7 @@ export function JoinSection() {
         </div>
         <p className="heading-aside">
           Share your interest and help shape the group’s first learning
-          activities. The registration endpoint must be connected before
-          submissions can be received.
+          activities.
         </p>
       </div>
       <div className="contact-grid">
@@ -289,7 +289,7 @@ export function BlogSection() {
           <div className="eyebrow">Notes / stories from the group</div>
           <h2>Ideas worth<br />sharing.</h2>
         </div>
-        <p className="heading-aside">The first welcome post is being prepared.</p>
+        <p className="heading-aside">Read why we started the group and how to participate.</p>
       </div>
       <div className="post-grid">
         {POSTS.map((post) => (
@@ -322,17 +322,13 @@ export function ProjectsAndGallerySection() {
           </div>
           <p className="heading-aside">Student projects will appear here as they are shared.</p>
         </div>
-        <EmptyState>
-          Student projects will appear here. Become a founding member and help
-          decide what we build first.
-        </EmptyState>
         <div className="project-submit">
           <h3>Have a project to share?</h3>
           <p>Submissions are reviewed before appearing on the site.</p>
           <ProjectSubmissionForm />
         </div>
       </Section>
-      <GallerySection />
+      {GALLERY.length > 0 && <GallerySection />}
     </>
   );
 }
@@ -354,7 +350,7 @@ export function GallerySection() {
           <div className="eyebrow">Gallery / moments together</div>
           <h2>Our story,<br />in pictures.</h2>
         </div>
-        <p className="heading-aside">Photos will be added after the group’s first activities.</p>
+        <p className="heading-aside">Photos from group events and workshops.</p>
       </div>
       {GALLERY.length === 0 ? (
         <EmptyState>Gallery coming soon. We’ll share photos after the inauguration.</EmptyState>
@@ -401,9 +397,8 @@ export function GallerySection() {
 export function TimelineSection() {
   return (
     <div className="timeline-list">
-      {TIMELINE.map((item, index) => (
+      {TIMELINE.map((item) => (
         <article className="timeline-item" key={item.title}>
-          <span className="value-number">0{index + 1}</span>
           <div><h3>{item.title}</h3><p>{item.description}</p></div>
         </article>
       ))}
@@ -477,8 +472,7 @@ export function ContactSection() {
           <h2>Let’s build<br />something.</h2>
         </div>
         <p className="heading-aside">
-          Connect with the group or send a note. Email and campus location will
-          be published once confirmed.
+          Ask about joining, suggest a workshop, or share a project idea.
         </p>
       </div>
       <div className="contact-grid">
@@ -504,8 +498,11 @@ export function ContactSection() {
         </form>
         <div className="contact-aside">
           <h3>Find the group</h3>
-          <p>{SITE.collegeName}<br />{SITE.location}</p>
-          <p>{SITE.contacts.email}</p>
+          <a className="campus-link" href={SITE.mapUrl} target="_blank" rel="noreferrer">
+            <img src={SITE.collegeLogo} alt="" width="64" height="61" />
+            <span>{SITE.collegeName}<br />{SITE.location}<br /><strong>View on Google Maps ↗</strong></span>
+          </a>
+          {SITE.contacts.email && <p>{SITE.contacts.email}</p>}
           <div className="social-list">
             {SITE.socials.filter((social) => social.href).map((social) => (
               <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
@@ -513,17 +510,6 @@ export function ContactSection() {
               </a>
             ))}
           </div>
-          {SITE.mapEmbedUrl ? (
-            <iframe
-              className="campus-map"
-              src={SITE.mapEmbedUrl}
-              title={`Map of ${SITE.collegeName}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          ) : (
-            <p className="inauguration-note">Campus map will be added when the location is confirmed.</p>
-          )}
         </div>
       </div>
     </Section>
@@ -534,12 +520,14 @@ const SEARCH_ITEMS = [
   ["Home", "#top"],
   ["About", "#about"],
   ["Learning roadmap", "#learn"],
-  ["Inauguration", "#inauguration"],
+  ...(Number.isFinite(Date.parse(SITE.inauguration.date)) ? [["Inauguration", "#inauguration"]] : []),
+  ["AWS Builder Center", SITE.builderUrl],
+  ["AWS Builder ID sign in", SITE.builderSignInUrl],
   ["Upcoming events", "#events"],
-  ["Team", "#team"],
+  ...(TEAM.length ? [["Team", "#team"]] : []),
   ["Blog", "#blog"],
   ["Projects", "#projects"],
-  ["Gallery", "#gallery"],
+  ...(GALLERY.length ? [["Gallery", "#gallery"]] : []),
   ["FAQ", "#faq"],
   ["Join the group", "#registration"],
   ["Code of conduct", "#conduct"],

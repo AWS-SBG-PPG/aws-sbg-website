@@ -1,3 +1,20 @@
+import awsDark from "../../kit/logos/aws-on-dark.svg";
+
+import arcOrange from "../../kit/tiles/arc-orange.svg";
+import arcPink from "../../kit/tiles/arc-pink.svg";
+import bowGreen from "../../kit/tiles/bow-green.svg";
+import diamondGreen from "../../kit/tiles/diamond-green.svg";
+import diamondOrange from "../../kit/tiles/diamond-orange.svg";
+import diamondPurple from "../../kit/tiles/diamond-purple.svg";
+import linkPink from "../../kit/tiles/link-pink.svg";
+import orbitGreen from "../../kit/tiles/orbit-green.svg";
+import orbitPink from "../../kit/tiles/orbit-pink.svg";
+import sparkBlue from "../../kit/tiles/spark-blue.svg";
+import sparkPurple from "../../kit/tiles/spark-purple.svg";
+import trioBlue from "../../kit/tiles/trio-blue.svg";
+import trioGreen from "../../kit/tiles/trio-green.svg";
+import trioOrange from "../../kit/tiles/trio-orange.svg";
+import wavesPurple from "../../kit/tiles/waves-purple.svg";
 import EventsSection from "./EventsSection.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 import {
@@ -14,27 +31,35 @@ import {
 } from "./CommunitySections.jsx";
 import { SITE } from "../data/site.js";
 
+const artwork = [
+  diamondOrange, null, wavesPurple, null, orbitGreen,
+  null, linkPink, null, sparkBlue, null,
+  bowGreen, null, "aws", null, arcPink,
+  null, trioBlue, null, trioOrange, null,
+  sparkPurple, null, orbitPink, null, diamondGreen,
+];
+
+function Tile({ name }) {
+  return <img src={name} alt="" />;
+}
+
 const VALUES = [
   {
-    number: "A / 01",
     title: "Learn by doing",
     description:
       "Explore cloud concepts with hands-on labs, experiments, and practical workshops.",
   },
   {
-    number: "B / 02",
     title: "Build real projects",
     description:
       "Turn ideas into working applications and learn how AWS services fit together.",
   },
   {
-    number: "C / 03",
     title: "Share what you learn",
     description:
       "Grow through peer learning, project demos, and sharing practical cloud knowledge.",
   },
   {
-    number: "D / 04",
     title: "Build together",
     description:
       "Meet fellow builders at PPG Institute of Technology and turn curiosity into skills.",
@@ -44,56 +69,46 @@ const VALUES = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="section-wrap">
-          <div className="hero-top">
-            <div className="hero-kicker">
-              <i className="live-dot" /> {SITE.tagline}
-            </div>
-            <div className="hero-index mono">PPG / AWS</div>
+      <section className="intro section-wrap">
+        <div className="intro-copy">
+          <div className="campus">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            {SITE.collegeName}
           </div>
-          <div className="hero-main">
-            <div className="hero-copy reveal">
-              <h1>
-                Build
-                <br />
-                <span className="outline">what’s next.</span>
-              </h1>
-              <p>
-                {SITE.groupName} at {SITE.collegeName}.
-                Learn cloud skills, explore AWS, and build projects together.
-              </p>
-              <div className="hero-actions">
-                <a className="button-dark" href={SITE.registrationUrl} target="_blank" rel="noreferrer">
-                  Join the group <span aria-hidden="true">↗</span>
-                </a>
-                <a className="button-light" href="#inauguration">
-                  View inauguration <span aria-hidden="true">↓</span>
-                </a>
-              </div>
-            </div>
-            <div className="hero-art reveal delay-2">
-              <img src="/aws-sbg-logo.jpeg" alt={`${SITE.groupName} logo`} />
-              <div className="hero-note">
-                <strong>LEARN / BUILD / SHARE</strong>
-                {SITE.groupName}
-                <br />
-                PPG Institute of Technology
-              </div>
-            </div>
+          <h1>AWS Student<br />Builder Group<span>.</span></h1>
+          <p>Learn cloud skills, build real projects, and connect with fellow student builders at {SITE.collegeName}.</p>
+          <div className="hero-actions">
+            <a className="button-dark" href={SITE.builderUrl} target="_blank" rel="noreferrer">
+              AWS Builder Center <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button-light" href="#registration">Join the group <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div className="scroll-cue">
-          <i /> keep scrolling <i />
+        <div className="tile-grid" aria-hidden="true">
+          {artwork.map((name, index) => (
+            <div key={index}>
+              {name === "aws" ? <img className="aws-dark" src={awsDark} alt="" /> : name && <Tile name={name} />}
+            </div>
+          ))}
         </div>
       </section>
+      <nav className="pathways" aria-label="Community activities">
+        <div className="section-wrap">
+          <a href="#learn"><Tile name={arcOrange} />Learn</a>
+          <a href="#build"><Tile name={diamondPurple} />Build</a>
+          <a href="#projects"><Tile name={trioGreen} />Share</a>
+        </div>
+      </nav>
 
       <InaugurationSection />
 
       <section className="manifesto" id="about">
         <div className="section-wrap">
           <div className="manifesto-head reveal">
-            <div className="eyebrow">01 / our community</div>
+            <div className="eyebrow">our community</div>
             <h2>
               Learn cloud.
               <br />
@@ -108,32 +123,31 @@ export default function HomePage() {
             </p>
             <div className="stamp">
               <span>{SITE.vision}</span>
-              <span>{SITE.officialProgramme}</span>
+
             </div>
           </div>
           <div className="about-timeline">
             <div className="eyebrow">Our beginning</div>
             <TimelineSection />
           </div>
-          <p className="college-intro">{SITE.collegeIntroduction}</p>
+
         </div>
       </section>
 
       <section className="values section-pad" id="crew">
         <div className="section-wrap">
           <SectionHeading
-            eyebrow="02 / how we learn"
+            eyebrow="how we learn"
             title={<>Curious minds.<br />Practical skills.</>}
             description="Learn cloud fundamentals, experiment with AWS, and build alongside a community of student developers."
           />
           <div className="value-layout reveal delay-1">
             <div className="value-side">
-              <p className="mono">LEARN TOGETHER<br />BUILD WHAT'S NEXT</p>
+              <img src="/builder-group.gif" loading="lazy" alt="AWS Student Builder Group" />
             </div>
             <div className="value-list">
               {VALUES.map((value) => (
-                <article className="value-item" key={value.number}>
-                  <span className="value-number mono">{value.number}</span>
+                <article className="value-item" key={value.title}>
                   <h3>{value.title}</h3>
                   <p>{value.description}</p>
                 </article>
@@ -146,59 +160,18 @@ export default function HomePage() {
       <section className="build section-pad" id="build">
         <div className="section-wrap">
           <div className="build-grid">
-            <div className="build-intro reveal">
-              <div className="eyebrow">03 / hands-on learning</div>
-              <h2>
-                Start with
-                <br />
-                curiosity.
-                <br />
-                Learn by
-                <br />
-                building.
-              </h2>
-              <p>
-                Explore AWS services, practice cloud skills, and turn what you
-                learn into projects with fellow builders.
-              </p>
+            <div className="build-intro">
+              <div className="eyebrow">Hands-on learning</div>
+              <h2>AWS Builder Center</h2>
+              <p>Explore workshops, read technical guides, and connect with other builders. Use your AWS Builder ID to sign in on AWS.</p>
             </div>
-            <div className="reveal delay-2">
-              <div className="terminal" aria-label="AWS Student Builder Group activities">
-                <div className="terminal-bar">
-                  <b /><b /><b />
-                  <span className="terminal-title">aws-sbg://build</span>
-                </div>
-                <div className="terminal-body">
-                  <span className="terminal-line">
-                    <span className="dim">builder@ppgit:~$</span>{" "}
-                    <span className="prompt">ls ./our-journey</span>
-                  </span>
-                  <br />
-                  {[
-                    ["01", "learn cloud skills .....", "one lab at a time"],
-                    ["02", "explore AWS services ...", "understand the building blocks"],
-                    ["03", "build real projects ....", "turn ideas into applications"],
-                    ["04", "share what we learn ...", "grow together"],
-                  ].map(([number, activity, detail]) => (
-                    <span className="terminal-line" key={number}>
-                      <span className="accent">{number}</span> {activity}{" "}
-                      <span className="dim">{detail}</span>
-                      <br />
-                    </span>
-                  ))}
-                  <br />
-                  <span className="terminal-line">
-                    <span className="dim">builder@ppgit:~$</span>{" "}
-                    <span className="prompt">./start-building</span>{" "}
-                    <span className="terminal-cursor" />
-                  </span>
-                </div>
-              </div>
-              <div className="build-tags">
-                {["AWS", "cloud", "hands-on", "projects", "community"].map((tag) => (
-                  <span className="tag" key={tag}>{tag}</span>
-                ))}
-              </div>
+            <div className="builder-links">
+              <a className="button-dark" href={SITE.builderUrl} target="_blank" rel="noreferrer">
+                Open Builder Center <span aria-hidden="true">↗</span>
+              </a>
+              <a className="button-light" href={SITE.builderSignInUrl} target="_blank" rel="noreferrer">
+                Sign in with AWS Builder ID <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -219,7 +192,7 @@ export default function HomePage() {
         <div className="section-wrap">
           <div className="join-grid">
             <div className="reveal">
-              <div className="eyebrow">07 / your next step</div>
+              <div className="eyebrow">your next step</div>
               <h2>
                 Start
                 <br />
@@ -242,7 +215,7 @@ export default function HomePage() {
                   <span>Browse AWS documentation</span><span aria-hidden="true">↗</span>
                 </a>
                 <a className="join-link" href={SITE.registrationUrl} target="_blank" rel="noreferrer">
-                  <span>Join the founding community</span><span aria-hidden="true">↗</span>
+                  <span>Join the WhatsApp community</span><span aria-hidden="true">↗</span>
                 </a>
                 <a className="join-link" href="https://www.linkedin.com/company/aws-sbg-at-ppgit?u" target="_blank" rel="noreferrer">
                   <span>Follow us on LinkedIn</span><span aria-hidden="true">↗</span>
@@ -251,7 +224,7 @@ export default function HomePage() {
                   <span>Explore us on GitHub</span><span aria-hidden="true">↗</span>
                 </a>
                 <a className="join-link" href="#events">
-                  <span>See upcoming group events</span><span aria-hidden="true">↓</span>
+                  <span>View group events</span><span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
