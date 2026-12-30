@@ -873,6 +873,40 @@ main,
   color: var(--purple);
 }
 
+.cyberzen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px clamp(24px, 5vw, 64px);
+  margin-top: 42px;
+  padding-top: 24px;
+  border-top: 1px solid #554b60;
+}
+
+.cyberzen img {
+  display: block;
+  width: clamp(108px, 18vw, 184px);
+  height: auto;
+}
+
+.cyberzen > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.cyberzen h3 {
+  margin: 0 0 12px;
+  font: 800 clamp(32px, 5vw, 54px)/1 var(--display);
+}
+
+.cyberzen p {
+  max-width: 680px;
+  margin: 0;
+  color: #ded9e3;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
 .timeline-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

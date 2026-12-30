@@ -519,6 +519,7 @@ export function ContactSection() {
 const SEARCH_ITEMS = [
   ["Home", "#top"],
   ["About", "#about"],
+  ["CyberZen", "#cyberzen"],
   ["Learning roadmap", "#learn"],
   ...(Number.isFinite(Date.parse(SITE.inauguration.date)) ? [["Inauguration", "#inauguration"]] : []),
   ["AWS Builder Center", SITE.builderUrl],

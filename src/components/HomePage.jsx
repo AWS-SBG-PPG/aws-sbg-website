@@ -130,7 +130,18 @@ export default function HomePage() {
             <div className="eyebrow">Our beginning</div>
             <TimelineSection />
           </div>
-
+          <section className="cyberzen" id="cyberzen" aria-labelledby="cyberzen-heading">
+            <img src="/cyberzen.png" alt="CyberZen emblem" width="484" height="516" loading="lazy" />
+            <div>
+              <h3 id="cyberzen-heading">CyberZen</h3>
+              <p>
+                CyberZen is the official student-driven technical community of PPG Institute of Technology.
+                Through hackathons, coding competitions, AI workshops, cybersecurity events, and technical
+                communities, CyberZen empowers students with practical experience, leadership opportunities,
+                and industry-ready skills while fostering a culture of innovation across Tamil Nadu.
+              </p>
+            </div>
+          </section>
         </div>
       </section>
 
