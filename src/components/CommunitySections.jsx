@@ -534,7 +534,7 @@ const SEARCH_ITEMS = [
   ["Code of conduct", "#conduct"],
   ["Privacy", "#privacy"],
   ["Contact", "#contact"],
-  ...EVENTS.map((event) => [event.title, "#events"]),
+  ...EVENTS.map((event) => [event.title, event.slug ? `/events/${encodeURIComponent(event.slug)}` : "#events"]),
   ...POSTS.map((post) => [post.title, "#blog"]),
 ];
 

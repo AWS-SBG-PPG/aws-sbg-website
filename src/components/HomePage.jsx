@@ -29,7 +29,7 @@ import {
   TeamSection,
   TimelineSection,
 } from "./CommunitySections.jsx";
-import { SITE } from "../data/site.js";
+import { CYBERZEN, SITE } from "../data/site.js";
 
 const artwork = [
   diamondOrange, null, wavesPurple, null, orbitGreen,
@@ -131,15 +131,10 @@ export default function HomePage() {
             <TimelineSection />
           </div>
           <section className="cyberzen" id="cyberzen" aria-labelledby="cyberzen-heading">
-            <img src="/cyberzen.png" alt="CyberZen emblem" width="484" height="516" loading="lazy" />
+            <img src={CYBERZEN.logo} alt="CyberZen emblem" width="484" height="516" loading="lazy" />
             <div>
-              <h3 id="cyberzen-heading">CyberZen</h3>
-              <p>
-                CyberZen is the official student-driven technical community of PPG Institute of Technology.
-                Through hackathons, coding competitions, AI workshops, cybersecurity events, and technical
-                communities, CyberZen empowers students with practical experience, leadership opportunities,
-                and industry-ready skills while fostering a culture of innovation across Tamil Nadu.
-              </p>
+              <h3 id="cyberzen-heading">{CYBERZEN.name}</h3>
+              <p>{CYBERZEN.description}</p>
             </div>
           </section>
         </div>

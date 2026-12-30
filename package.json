@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare-event-video.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/prepare-event-video.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test backend/*.test.mjs"

@@ -547,6 +547,10 @@ main,
   text-transform: uppercase;
 }
 
+.event h3 a:hover {
+  text-decoration: underline;
+}
+
 .event p {
   margin: 7px 0 0;
   color: var(--muted);
@@ -1101,6 +1105,45 @@ main,
   max-width: 760px;
   color: var(--muted);
   font: 14px/1.8 var(--mono);
+}
+
+.event-organizers {
+  margin-block: 24px;
+}
+
+.event-organizers h2 {
+  margin: 0 0 10px;
+}
+
+.event-organizers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-organizers li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.event-organizers img {
+  object-fit: contain;
+}
+
+.event-video {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
 }
 
 .event-detail-section {

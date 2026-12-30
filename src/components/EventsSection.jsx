@@ -5,11 +5,11 @@ import { EVENTS } from "../data/events.js";
 export default function EventsSection() {
   const [filter, setFilter] = useState("upcoming");
   const now = Date.now();
-  const visibleEvents = EVENTS.filter((event) => (
-    filter === "upcoming"
-      ? new Date(event.date).getTime() >= now
-      : new Date(event.date).getTime() < now
-  ));
+  const visibleEvents = EVENTS.filter((event) => {
+    const date = Date.parse(event.date);
+    const isPast = Number.isFinite(date) && date < now;
+    return filter === "past" ? isPast : !isPast;
+  });
 
   return (
     <section className="events section-pad" id="events">
@@ -42,11 +42,13 @@ export default function EventsSection() {
           <div className="event-list">
             {visibleEvents.map((event) => (
               <article className="event" key={event.id}>
-                <time className="event-date" dateTime={event.date}>
-                  {new Date(event.date).toLocaleDateString(undefined, {
-                    dateStyle: "medium",
-                  })}
-                </time>
+                {Number.isFinite(Date.parse(event.date)) ? (
+                  <time className="event-date" dateTime={event.date}>
+                    {new Date(event.date).toLocaleDateString(undefined, { dateStyle: "medium" })}
+                  </time>
+                ) : (
+                  <span className="event-date">Date to be announced</span>
+                )}
                 <div>
                   <h3>
                     {event.slug ? <a href={`/events/${encodeURIComponent(event.slug)}`}>{event.title}</a> : event.title}

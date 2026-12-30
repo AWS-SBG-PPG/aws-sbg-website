@@ -48,6 +48,13 @@ export const SITE = {
   ],
 };
 
+export const CYBERZEN = {
+  name: "CyberZen",
+  logo: "/cyberzen.png",
+  description:
+    "CyberZen is the official student-driven technical community of PPG Institute of Technology. Through hackathons, coding competitions, AI workshops, cybersecurity events, and technical communities, CyberZen empowers students with practical experience, leadership opportunities, and industry-ready skills while fostering a culture of innovation across Tamil Nadu.",
+};
+
 export const PILLARS = [
   {
     title: "Cloud fundamentals",

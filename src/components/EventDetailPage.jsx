@@ -1,8 +1,16 @@
 import { useEffect } from "react";
-import { SITE } from "../data/site.js";
+import awsLogo from "../../kit/logos/aws-on-light.svg";
+import { CYBERZEN, SITE } from "../data/site.js";
+
+const organizerLogos = {
+  [SITE.groupName]: awsLogo,
+  [CYBERZEN.name]: CYBERZEN.logo,
+};
 
 export default function EventDetailPage({ event }) {
-  const isPast = new Date(event.date).getTime() < Date.now();
+  const date = Date.parse(event.date);
+  const hasDate = Number.isFinite(date);
+  const isPast = hasDate && date < Date.now();
   const siteUrl = import.meta.env.VITE_SITE_URL || SITE.publicBaseUrl;
   const schema = {
     "@context": "https://schema.org",
@@ -19,7 +27,7 @@ export default function EventDetailPage({ event }) {
     ...(event.venue
       ? { location: { "@type": "Place", name: event.venue } }
       : {}),
-    organizer: { "@type": "Organization", name: SITE.groupName },
+    organizer: (event.organizers ?? [SITE.groupName]).map((name) => ({ "@type": "Organization", name })),
   };
 
   useEffect(() => {
@@ -60,18 +68,62 @@ export default function EventDetailPage({ event }) {
 
   return (
     <main className="event-detail">
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      {hasDate && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
       <div className="section-wrap">
         <a className="event-back" href="/#events">← All events</a>
-        <div className="eyebrow">{isPast ? "Past event" : "Upcoming event"}</div>
+        <div className="eyebrow">{hasDate ? (isPast ? "Past event" : "Upcoming event") : "Community event"}</div>
         <h1>{event.title}</h1>
         <div className="event-detail-meta">
-          <time dateTime={event.date}>
-            {new Date(event.date).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" })}
-          </time>
+          {hasDate ? (
+            <time dateTime={event.date}>
+              {new Date(date).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" })}
+            </time>
+          ) : (
+            <span>Date to be announced</span>
+          )}
           <span>{event.online ? "Online" : event.venue || "Venue to be announced"}</span>
         </div>
-        {event.description && <p className="event-detail-description">{event.description}</p>}
+        {event.organizers?.length > 0 && (
+          <div className="event-organizers">
+            <h2 className="eyebrow">Organized by</h2>
+            <ul>
+              {event.organizers.map((name) => (
+                <li key={name}>
+                  {organizerLogos[name] && <img src={organizerLogos[name]} alt="" width="52" height="52" />}
+                  <span>{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {event.videoUrl && (
+          <video
+            className="event-video"
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`${event.title} video`}
+          >
+            <source src={event.videoUrl} type="video/mp4" />
+            <a href={event.videoUrl}>Download the event video</a>
+          </video>
+        )}
+        {event.aboutTitle ? (
+          <section className="event-detail-section">
+            <h2>{event.aboutTitle}</h2>
+            <p className="event-detail-description">{event.description}</p>
+          </section>
+        ) : (
+          event.description && <p className="event-detail-description">{event.description}</p>
+        )}
+        {event.sections?.map(({ title, paragraphs }) => (
+          <section className="event-detail-section" key={title}>
+            <h2>{title}</h2>
+            {paragraphs.map((paragraph) => (
+              <p className="event-detail-description" key={paragraph}>{paragraph}</p>
+            ))}
+          </section>
+        ))}
         {event.tags?.length > 0 && (
           <div className="build-tags">
             {event.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}

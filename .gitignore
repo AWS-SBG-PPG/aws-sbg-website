@@ -1,5 +1,6 @@
 node_modules/
 dist/
+/public/techno-kreaticon-4.mp4
 .vercel/
 .env
 .env.*
