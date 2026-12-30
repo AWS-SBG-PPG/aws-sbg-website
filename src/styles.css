@@ -551,6 +551,11 @@ main,
   text-decoration: underline;
 }
 
+.event > .event-video {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
 .event p {
   margin: 7px 0 0;
   color: var(--muted);

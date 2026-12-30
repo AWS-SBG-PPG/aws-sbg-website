@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import awsLogo from "../../kit/logos/aws-on-light.svg";
 import { CYBERZEN, SITE } from "../data/site.js";
+import EventVideo from "./EventVideo.jsx";
 
 const organizerLogos = {
   [SITE.groupName]: awsLogo,
@@ -96,18 +97,7 @@ export default function EventDetailPage({ event }) {
             </ul>
           </div>
         )}
-        {event.videoUrl && (
-          <video
-            className="event-video"
-            controls
-            playsInline
-            preload="metadata"
-            aria-label={`${event.title} video`}
-          >
-            <source src={event.videoUrl} type="video/mp4" />
-            <a href={event.videoUrl}>Download the event video</a>
-          </video>
-        )}
+        <EventVideo event={event} />
         {event.aboutTitle ? (
           <section className="event-detail-section">
             <h2>{event.aboutTitle}</h2>

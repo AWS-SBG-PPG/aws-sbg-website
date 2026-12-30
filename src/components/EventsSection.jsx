@@ -1,4 +1,5 @@
 import { useState } from "react";
+import EventVideo from "./EventVideo.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 import { EVENTS } from "../data/events.js";
 
@@ -69,6 +70,7 @@ export default function EventsSection() {
                     Register <span aria-hidden="true">↗</span>
                   </a>
                 )}
+                <EventVideo event={event} />
               </article>
             ))}
           </div>
