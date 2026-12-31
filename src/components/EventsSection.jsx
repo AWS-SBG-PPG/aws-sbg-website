@@ -1,24 +1,21 @@
 import { useState } from "react";
 import EventVideo from "./EventVideo.jsx";
 import SectionHeading from "./SectionHeading.jsx";
-import { EVENTS } from "../data/events.js";
+import { EVENTS, isPastEvent } from "../data/events.js";
 
 export default function EventsSection() {
-  const [filter, setFilter] = useState("upcoming");
-  const now = Date.now();
-  const visibleEvents = EVENTS.filter((event) => {
-    const date = Date.parse(event.date);
-    const isPast = Number.isFinite(date) && date < now;
-    return filter === "past" ? isPast : !isPast;
-  });
+  const [filter, setFilter] = useState(() =>
+    EVENTS.length && EVENTS.every(isPastEvent) ? "past" : "upcoming"
+  );
+  const visibleEvents = EVENTS.filter((event) => isPastEvent(event) === (filter === "past"));
 
   return (
     <section className="events section-pad" id="events">
       <div className="section-wrap">
         <SectionHeading
           eyebrow="Community events"
-          title={<>Group events</>}
-          description="Meet fellow builders, share projects, and learn together at AWS Student Builder Group events."
+          title="Events"
+          description="Explore upcoming events and highlights from past events at PPG Institute of Technology."
         />
         {EVENTS.length > 0 && <div className="event-filters" role="group" aria-label="Filter events">
           {["upcoming", "past"].map((item) => (
@@ -48,7 +45,7 @@ export default function EventsSection() {
                     {new Date(event.date).toLocaleDateString(undefined, { dateStyle: "medium" })}
                   </time>
                 ) : (
-                  <span className="event-date">Date to be announced</span>
+                  <span className="event-date">{filter === "past" ? "Past event" : "Date to be announced"}</span>
                 )}
                 <div>
                   <h3>
@@ -65,7 +62,7 @@ export default function EventsSection() {
                   {event.venue || (event.online ? "Online" : "Venue TBA")}
                   <span className="event-arrow" aria-hidden="true">↗</span>
                 </span>
-                {event.registrationUrl && (
+                {filter === "upcoming" && event.registrationUrl && (
                   <a className="event-registration" href={event.registrationUrl} target="_blank" rel="noreferrer">
                     Register <span aria-hidden="true">↗</span>
                   </a>

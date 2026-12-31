@@ -182,11 +182,8 @@ export default function HomePage() {
               <p>Explore workshops, read technical guides, and connect with other builders. Use your AWS Builder ID to sign in on AWS.</p>
             </div>
             <div className="builder-links">
-              <a className="button-dark" href={SITE.builderUrl} target="_blank" rel="noreferrer">
-                Open Builder Center <span aria-hidden="true">↗</span>
-              </a>
-              <a className="button-light" href={SITE.builderSignInUrl} target="_blank" rel="noreferrer">
-                Sign in with AWS Builder ID <span aria-hidden="true">↗</span>
+              <a className="button-dark" href={SITE.builderInviteUrl} target="_blank" rel="noreferrer">
+                Join us <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

@@ -1147,8 +1147,14 @@ main,
   display: block;
   width: 100%;
   max-width: 900px;
+  border-radius: 20px;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
   background: var(--ink);
+}
+
+.event-video::-webkit-media-controls {
+  display: none;
 }
 
 .event-detail-section {

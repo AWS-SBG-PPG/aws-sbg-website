@@ -1,4 +1,8 @@
-import { CYBERZEN, SITE } from "./site.js";
+import { CYBERZEN } from "./site.js";
+
+export function isPastEvent(event) {
+  return event.status === "past" || Date.parse(event.date) < Date.now();
+}
 
 export const EVENTS = [
   {
@@ -7,16 +11,16 @@ export const EVENTS = [
     title: "TECHNO KREATICON 4.0",
     aboutTitle: "About Techno Kreaticon",
     description:
-      "TECHNO KREATICON 4.0 is a Tamil Nadu–level 24-hour hackathon organized by AWS Student Builder Group and CyberZen at PPG Institute of Technology, Coimbatore. It brings together students, developers, designers, innovators, and entrepreneurs to solve real-world challenges through technology.",
+      "CyberZen organized TECHNO KREATICON 4.0, a 24-hour hackathon at PPG Institute of Technology in Coimbatore. Students from across Tamil Nadu teamed up to solve real-world problems.",
+    status: "past",
     venue: "Coimbatore, Tamil Nadu",
-    organizers: [SITE.groupName, CYBERZEN.name],
-    videoUrl: "/techno-kreaticon-4.mp4",
+    organizers: [CYBERZEN.name],
+    videoUrl: "/techno-kreaticon-4.mp4?v=8437",
     sections: [
       {
-        title: "Why You Should Join TECHNO KREATICON 4.0",
+        title: "Hackathon highlights",
         paragraphs: [
-          "Participants will collaborate with talented teams, receive mentorship from industry experts, build impactful solutions within 24 hours, and showcase their innovation before an expert jury panel.",
-          "Whether you’re passionate about software development, artificial intelligence, cybersecurity, UI/UX, cloud computing, or product innovation, TECHNO KREATICON 4.0 offers the perfect platform to learn, compete, and grow.",
+          "Teams had 24 hours to build and present their projects to a panel of judges. Industry mentors guided participants as they developed their ideas.",
         ],
       },
       {

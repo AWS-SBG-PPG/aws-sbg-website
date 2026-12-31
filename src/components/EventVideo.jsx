@@ -4,9 +4,12 @@ export default function EventVideo({ event }) {
   return (
     <video
       className="event-video"
-      controls
+      autoPlay
+      muted
+      loop
+      disablePictureInPicture
       playsInline
-      preload="metadata"
+      poster="/techno-kreaticon-4.jpg"
       aria-label={`${event.title} video`}
     >
       <source src={event.videoUrl} type="video/mp4" />

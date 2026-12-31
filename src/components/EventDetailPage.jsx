@@ -1,3 +1,4 @@
+import { isPastEvent } from "../data/events.js";
 import { useEffect } from "react";
 import awsLogo from "../../kit/logos/aws-on-light.svg";
 import { CYBERZEN, SITE } from "../data/site.js";
@@ -11,7 +12,7 @@ const organizerLogos = {
 export default function EventDetailPage({ event }) {
   const date = Date.parse(event.date);
   const hasDate = Number.isFinite(date);
-  const isPast = hasDate && date < Date.now();
+  const isPast = isPastEvent(event);
   const siteUrl = import.meta.env.VITE_SITE_URL || SITE.publicBaseUrl;
   const schema = {
     "@context": "https://schema.org",
@@ -48,7 +49,7 @@ export default function EventDetailPage({ event }) {
       [canonical, canonical?.href],
     ];
 
-    document.title = `${event.title} | ${SITE.groupName}`;
+    document.title = `${event.title} | ${event.organizers?.join(" & ") || SITE.groupName}`;
     if (description) description.content = event.description || event.title;
     if (openGraphTitle) openGraphTitle.content = document.title;
     if (openGraphDescription) openGraphDescription.content = event.description || event.title;
@@ -72,7 +73,7 @@ export default function EventDetailPage({ event }) {
       {hasDate && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
       <div className="section-wrap">
         <a className="event-back" href="/#events">← All events</a>
-        <div className="eyebrow">{hasDate ? (isPast ? "Past event" : "Upcoming event") : "Community event"}</div>
+        <div className="eyebrow">{isPast ? "Past event" : hasDate ? "Upcoming event" : "Community event"}</div>
         <h1>{event.title}</h1>
         <div className="event-detail-meta">
           {hasDate ? (
@@ -80,7 +81,7 @@ export default function EventDetailPage({ event }) {
               {new Date(date).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" })}
             </time>
           ) : (
-            <span>Date to be announced</span>
+            !isPast && <span>Date to be announced</span>
           )}
           <span>{event.online ? "Online" : event.venue || "Venue to be announced"}</span>
         </div>
