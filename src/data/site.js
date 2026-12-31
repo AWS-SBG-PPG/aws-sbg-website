@@ -6,7 +6,7 @@ export const SITE = {
   builderUrl: "https://builder.aws.com/",
   builderInviteUrl: "https://builder.aws.com?inviteId=26b3ab57-dd3f-4984-b865-787bb0d25298",
   builderSignInUrl: "https://profile.aws.amazon.com/",
-  publicBaseUrl: "",
+  publicBaseUrl: "https://aws-sbg-website-nu.vercel.app",
   collegeLogo: "/ppgit.png",
   location: "Coimbatore, Tamil Nadu 641035",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=PPG+Institute+of+Technology+Coimbatore+Tamil+Nadu+641035",

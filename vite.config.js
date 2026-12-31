@@ -4,7 +4,8 @@ import { SITE } from "./src/data/site.js";
 import { EVENTS } from "./src/data/events.js";
 
 function getSiteUrl() {
-  const baseUrl = process.env.VITE_SITE_URL || SITE.publicBaseUrl;
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const baseUrl = process.env.VITE_SITE_URL || (host && `https://${host}`) || SITE.publicBaseUrl;
   if (!baseUrl) return "";
 
   try {
@@ -26,7 +27,7 @@ function seoFiles() {
       const siteUrl = getSiteUrl();
       if (!siteUrl) return html;
       return html
-        .replaceAll('content="/aws-sbg-logo.jpeg"', `content="${siteUrl}/aws-sbg-logo.jpeg"`)
+        .replaceAll('content="/ppgit-link-preview.jpg"', `content="${siteUrl}/ppgit-link-preview.jpg"`)
         .replace(
           "</head>",
           `  <link rel="canonical" href="${siteUrl}/" />\n  </head>`,
