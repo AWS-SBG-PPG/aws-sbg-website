@@ -2,6 +2,7 @@ export const SITE = {
   groupName: "AWS Student Builder Group",
   collegeName: "PPG Institute of Technology",
   builderUrl: "https://builder.aws.com/",
+  builderInviteUrl: "https://builder.aws.com?inviteId=26b3ab57-dd3f-4984-b865-787bb0d25298",
   builderSignInUrl: "https://profile.aws.amazon.com/",
   publicBaseUrl: "",
   collegeLogo: "/ppgit.png",

@@ -29,8 +29,8 @@ export default function SiteHeader() {
           <a href="#blog" onClick={closeMenu}>
             Blog
           </a>
-          <a className="nav-cta" href={SITE.builderSignInUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>
-            Builder ID sign in <span aria-hidden="true">↗</span>
+          <a className="nav-cta" href={SITE.builderInviteUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>
+            Join us <span aria-hidden="true">↗</span>
           </a>
         </nav>
         <button
