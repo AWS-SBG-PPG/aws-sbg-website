@@ -7,7 +7,6 @@ import { GALLERY } from "../data/gallery.js";
 import {
   JoinForm,
   NewsletterForm,
-  ProjectSubmissionForm,
 } from "./Forms.jsx";
 
 function Section({ id, className = "", children }) {
@@ -311,28 +310,6 @@ export function BlogSection() {
   );
 }
 
-export function ProjectsAndGallerySection() {
-  return (
-    <>
-      <Section id="projects" className="projects-section">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">Projects / made by students</div>
-            <h2>Make ideas<br />real.</h2>
-          </div>
-          <p className="heading-aside">Student projects will appear here as they are shared.</p>
-        </div>
-        <div className="project-submit">
-          <h3>Have a project to share?</h3>
-          <p>Submissions are reviewed before appearing on the site.</p>
-          <ProjectSubmissionForm />
-        </div>
-      </Section>
-      {GALLERY.length > 0 && <GallerySection />}
-    </>
-  );
-}
-
 export function GallerySection() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const dialogRef = useRef(null);
@@ -342,6 +319,8 @@ export function GallerySection() {
       dialogRef.current.showModal();
     }
   }, [selectedPhoto]);
+
+  if (!GALLERY.length) return null;
 
   return (
     <Section id="gallery" className="gallery-section">
@@ -527,7 +506,6 @@ const SEARCH_ITEMS = [
   ["Upcoming events", "#events"],
   ...(TEAM.length ? [["Team", "#team"]] : []),
   ["Blog", "#blog"],
-  ["Projects", "#projects"],
   ...(GALLERY.length ? [["Gallery", "#gallery"]] : []),
   ["FAQ", "#faq"],
   ["Join the group", "#registration"],

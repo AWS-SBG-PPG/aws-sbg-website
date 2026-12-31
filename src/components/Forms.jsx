@@ -99,36 +99,3 @@ export function NewsletterForm() {
     </form>
   );
 }
-
-export function ProjectSubmissionForm() {
-  const [status, setStatus] = useState("");
-
-  async function submit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    if (values.website) return;
-
-    try {
-      await postForm("/api/projects", values);
-      form.reset();
-      setStatus("Thanks! Your project submission has been received.");
-    } catch (error) {
-      setStatus(`${error.message} Please contact the group to share your project.`);
-    }
-  }
-
-  return (
-    <form className="contact-form project-form" onSubmit={submit}>
-      <label>Project name<input name="projectName" required maxLength={120} /></label>
-      <label>Project description<textarea name="description" rows="4" required maxLength={2000} /></label>
-      <label>Repository or demo URL<input name="url" type="url" required maxLength={500} placeholder="https://" /></label>
-      <label>Contact email<input name="email" type="email" required maxLength={254} /></label>
-      <label className="honeypot" aria-hidden="true">
-        Website<input name="website" tabIndex="-1" autoComplete="off" />
-      </label>
-      <button className="button-dark" type="submit">Submit project</button>
-      {status && <p className="form-status" role="status">{status}</p>}
-    </form>
-  );
-}

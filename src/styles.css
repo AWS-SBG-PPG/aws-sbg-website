@@ -1337,25 +1337,6 @@ main,
   gap: 16px;
 }
 
-.project-submit {
-  max-width: 760px;
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.project-submit h3 {
-  margin: 0 0 8px;
-  font: 700 30px/.95 var(--display);
-  text-transform: uppercase;
-}
-
-.project-submit > p {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font: 12px/1.7 var(--mono);
-}
-
 .contact-form label {
   display: grid;
   gap: 7px;
@@ -1922,6 +1903,28 @@ main,
 .hero-actions a { gap:18px }
 .tile-grid { display:grid; grid-template-columns:repeat(5,1fr); outline:1px solid #eee }
 .tile-grid div { aspect-ratio:1; box-shadow: inset 0 0 0 .5px #eee }
+@media (prefers-reduced-motion: no-preference) {
+  .tile-grid > .shuffle-card {
+    background: white;
+    animation: card-shuffle 6s cubic-bezier(.45, 0, .2, 1) var(--delay) infinite;
+    transition: scale .25s ease;
+  }
+  .tile-grid > .shuffle-card:hover { scale: .92 }
+}
+
+@keyframes card-shuffle {
+  0%, 25%, 82%, 100% { transform: none; filter: none }
+  42%, 61% {
+    transform: translate(var(--stack-x), var(--stack-y)) rotate(var(--tilt));
+    filter: drop-shadow(0 3px 4px #16152a24);
+  }
+  51% {
+    transform: translate(calc(var(--stack-x) + var(--cut)), var(--stack-y))
+      rotate(calc(var(--tilt) * 2));
+    filter: drop-shadow(0 6px 5px #16152a30);
+  }
+}
+
 .tile-grid img { display:block; width:100%; height:100% }
 .aws-dark { background:black; padding:16%; object-fit:contain }
 .pathways { border-block:1px solid var(--line) }

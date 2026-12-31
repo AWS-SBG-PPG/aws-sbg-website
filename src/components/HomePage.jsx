@@ -25,7 +25,7 @@ import {
   InaugurationSection,
   JoinSection,
   LearningSection,
-  ProjectsAndGallerySection,
+  GallerySection,
   TeamSection,
   TimelineSection,
 } from "./CommunitySections.jsx";
@@ -89,7 +89,17 @@ export default function HomePage() {
         </div>
         <div className="tile-grid" aria-hidden="true">
           {artwork.map((name, index) => (
-            <div key={index}>
+            <div
+              key={index}
+              className={name ? "shuffle-card" : undefined}
+              style={name ? {
+                "--stack-x": (2 - index % 5) * 100 + "%",
+                "--stack-y": (2 - Math.floor(index / 5)) * 100 + "%",
+                "--cut": index % 4 ? "-58%" : "58%",
+                "--tilt": ((index * 7) % 17 - 8) + "deg",
+                "--delay": ((index * 9) % 25) * 24 + "ms",
+              } : undefined}
+            >
               {name === "aws" ? <img className="aws-dark" src={awsDark} alt="" /> : name && <Tile name={name} />}
             </div>
           ))}
@@ -99,7 +109,7 @@ export default function HomePage() {
         <div className="section-wrap">
           <a href="#learn"><Tile name={arcOrange} />Learn</a>
           <a href="#build"><Tile name={diamondPurple} />Build</a>
-          <a href="#projects"><Tile name={trioGreen} />Share</a>
+          <a href="#contact"><Tile name={trioGreen} />Share</a>
         </div>
       </nav>
 
@@ -188,7 +198,7 @@ export default function HomePage() {
       <TeamSection />
       <BlogSection />
 
-      <ProjectsAndGallerySection />
+      <GallerySection />
       <FAQSection />
       <JoinSection />
       <ConductAndPrivacySections />
