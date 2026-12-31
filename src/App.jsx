@@ -1,3 +1,4 @@
+import SiteIntro from "./components/SiteIntro.jsx";
 import { useEffect } from "react";
 import HomePage from "./components/HomePage.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
@@ -44,6 +45,7 @@ export default function App() {
 
   return (
     <div className="site-shell">
+      <SiteIntro />
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
