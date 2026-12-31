@@ -522,7 +522,7 @@ main,
 
 .event {
   display: grid;
-  grid-template-columns: .2fr .58fr .22fr;
+  grid-template-columns: .36fr .44fr .2fr;
   align-items: center;
   gap: 20px;
   padding: 30px 12px;
@@ -551,9 +551,20 @@ main,
   text-decoration: underline;
 }
 
-.event > .event-video {
-  grid-column: 1 / -1;
-  justify-self: center;
+.event > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.event-preview img {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.event-date {
+  display: block;
+  margin-bottom: 12px;
 }
 
 .event p {
@@ -563,20 +574,10 @@ main,
 }
 
 .event-type {
-  display: flex;
-  align-items: center;
+  display: grid;
   justify-self: end;
   gap: 10px;
   text-align: right;
-}
-
-.event-arrow {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid #cbb8df;
-  color: var(--purple-dark);
 }
 
 .update-item {
@@ -1061,8 +1062,14 @@ main,
 
 .event-filters {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
+}
+
+.event-filters .event-registration {
+  margin-left: auto;
 }
 
 .event-registration {
@@ -1092,7 +1099,8 @@ main,
 .event-detail h1 {
   max-width: 950px;
   margin: 14px 0 24px;
-  font: 900 clamp(54px, 10vw, 118px)/.86 var(--display);
+  overflow-wrap: anywhere;
+  font: 900 clamp(38px, 8vw, 118px)/.86 var(--display);
   text-transform: uppercase;
 }
 

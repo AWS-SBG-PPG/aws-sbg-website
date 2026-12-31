@@ -9,8 +9,8 @@ export default function Brand({ href = "/", onClick }) {
       <img className="bgl-logo" src="/aws-bgl.png" alt="AWS BGL" width="1200" height="1200" />
       <img className="college-logo" src={SITE.collegeLogo} alt="" width="256" height="242" />
       <span className="nav-name">
-        Student Builder Group
-        <span>{SITE.collegeName}</span>
+        {SITE.collegeName}
+        <span>Student Builder Group</span>
       </span>
     </a>
   );

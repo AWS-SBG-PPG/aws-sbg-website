@@ -1,3 +1,5 @@
+export const meetupUrl = "https://www.meetup.com/aws-sbg-at-ppg-institute-of-technology/";
+
 export const SITE = {
   groupName: "AWS Student Builder Group",
   collegeName: "PPG Institute of Technology",
@@ -17,9 +19,15 @@ export const SITE = {
     "Grow a welcoming campus community where students learn, build, and share cloud skills.",
   registrationUrl: "https://chat.whatsapp.com/CUrGcZZq9Ll2WnjEKvtYVP",
   inauguration: {
-    date: "",
-    venue: "To be announced",
-    agenda: [],
+    date: "2027-01-06T09:30:00+05:30",
+    endDate: "2027-01-06T12:30:00+05:30",
+    venue: "PPG Institute of Technology, Coimbatore",
+    meetupUrl: `${meetupUrl}events/317931874/`,
+    agenda: [
+      "Meet the student group and explore its plans for the year.",
+      "Learn cloud basics and explore AWS Builder Center resources.",
+      "Ask questions and meet other students interested in AWS.",
+    ],
   },
   contacts: {
     email: "",
@@ -35,6 +43,7 @@ export const SITE = {
     },
   },
   socials: [
+    { label: "Meetup", href: meetupUrl },
     {
       label: "WhatsApp",
       href: "https://chat.whatsapp.com/CUrGcZZq9Ll2WnjEKvtYVP",
@@ -125,5 +134,5 @@ export const FAQS = [
 
 export const TIMELINE = [
   { title: "Group founded", description: "The student group begins its journey at PPG Institute of Technology." },
-  { title: "Inauguration", description: "Date and venue will be announced soon." },
+  { title: "Inauguration", description: "6 January 2027 at PPG Institute of Technology, Coimbatore." },
 ];

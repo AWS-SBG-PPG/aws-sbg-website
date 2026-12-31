@@ -1,4 +1,4 @@
-import { isPastEvent } from "../data/events.js";
+import { eventSchedule, isPastEvent } from "../data/events.js";
 import { useEffect } from "react";
 import awsLogo from "../../kit/logos/aws-on-light.svg";
 import { CYBERZEN, SITE } from "../data/site.js";
@@ -19,6 +19,9 @@ export default function EventDetailPage({ event }) {
     "@type": "Event",
     name: event.title,
     startDate: event.date,
+    endDate: event.endDate,
+    image: event.image,
+    sameAs: event.meetupUrl,
     eventStatus: isPast
       ? "https://schema.org/EventCompleted"
       : "https://schema.org/EventScheduled",
@@ -78,7 +81,7 @@ export default function EventDetailPage({ event }) {
         <div className="event-detail-meta">
           {hasDate ? (
             <time dateTime={event.date}>
-              {new Date(date).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" })}
+              {eventSchedule(event)}
             </time>
           ) : (
             !isPast && <span>Date to be announced</span>
@@ -98,7 +101,9 @@ export default function EventDetailPage({ event }) {
             </ul>
           </div>
         )}
-        <EventVideo event={event} />
+        {event.videoUrl ? <EventVideo event={event} /> : event.image && (
+          <img className="event-video" src={event.image} alt={event.title} />
+        )}
         {event.aboutTitle ? (
           <section className="event-detail-section">
             <h2>{event.aboutTitle}</h2>
@@ -157,9 +162,9 @@ export default function EventDetailPage({ event }) {
             </div>
           </section>
         )}
-        {!isPast && event.registrationUrl && (
-          <a className="button-dark" href={event.registrationUrl} target="_blank" rel="noreferrer">
-            Register <span aria-hidden="true">↗</span>
+        {event.meetupUrl && (
+          <a className="button-dark" href={event.meetupUrl} target="_blank" rel="noreferrer">
+            {isPast ? "View on Meetup" : "RSVP on Meetup"} <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>

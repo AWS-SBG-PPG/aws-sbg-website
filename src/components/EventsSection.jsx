@@ -1,7 +1,9 @@
 import { useState } from "react";
 import EventVideo from "./EventVideo.jsx";
 import SectionHeading from "./SectionHeading.jsx";
-import { EVENTS, isPastEvent } from "../data/events.js";
+import { EVENTS, eventSchedule, isPastEvent } from "../data/events.js";
+
+import { meetupUrl } from "../data/site.js";
 
 export default function EventsSection() {
   const [filter, setFilter] = useState(() =>
@@ -29,6 +31,7 @@ export default function EventsSection() {
               {item}
             </button>
           ))}
+          <a className="event-registration" href={meetupUrl} target="_blank" rel="noreferrer">Meetup group ↗</a>
         </div>}
         {visibleEvents.length === 0 ? (
           <p className="news-empty">
@@ -40,14 +43,17 @@ export default function EventsSection() {
           <div className="event-list">
             {visibleEvents.map((event) => (
               <article className="event" key={event.id}>
-                {Number.isFinite(Date.parse(event.date)) ? (
-                  <time className="event-date" dateTime={event.date}>
-                    {new Date(event.date).toLocaleDateString(undefined, { dateStyle: "medium" })}
-                  </time>
-                ) : (
-                  <span className="event-date">{filter === "past" ? "Past event" : "Date to be announced"}</span>
-                )}
+                <a className="event-preview" href={`/events/${encodeURIComponent(event.slug)}`} aria-label={event.title}>
+                  {event.videoUrl ? <EventVideo event={event} /> : (
+                    <img src={event.image} alt="" loading="lazy" />
+                  )}
+                </a>
                 <div>
+                  {event.date ? (
+                    <time className="event-date" dateTime={event.date}>{eventSchedule(event)}</time>
+                  ) : (
+                    <span className="event-date">{filter === "past" ? "Past event" : "Date to be announced"}</span>
+                  )}
                   <h3>
                     {event.slug ? <a href={`/events/${encodeURIComponent(event.slug)}`}>{event.title}</a> : event.title}
                   </h3>
@@ -58,16 +64,14 @@ export default function EventsSection() {
                     </div>
                   )}
                 </div>
-                <span className="event-type">
-                  {event.venue || (event.online ? "Online" : "Venue TBA")}
-                  <span className="event-arrow" aria-hidden="true">↗</span>
-                </span>
-                {filter === "upcoming" && event.registrationUrl && (
-                  <a className="event-registration" href={event.registrationUrl} target="_blank" rel="noreferrer">
-                    Register <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                <EventVideo event={event} />
+                <div className="event-type">
+                  <span>{event.venue || (event.online ? "Online" : "Venue TBA")}</span>
+                  {event.meetupUrl && (
+                    <a className="event-registration" href={event.meetupUrl} target="_blank" rel="noreferrer">
+                      {filter === "past" ? "View on Meetup" : "RSVP on Meetup"} ↗
+                    </a>
+                  )}
+                </div>
               </article>
             ))}
           </div>

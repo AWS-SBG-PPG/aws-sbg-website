@@ -1,10 +1,28 @@
-import { CYBERZEN } from "./site.js";
+import { CYBERZEN, SITE } from "./site.js";
 
 export function isPastEvent(event) {
-  return event.status === "past" || Date.parse(event.date) < Date.now();
+  return event.status === "past" || Date.parse(event.endDate ?? event.date) < Date.now();
+}
+
+export function eventSchedule(event) {
+  const options = { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" };
+  const formatter = new Intl.DateTimeFormat("en-IN", options);
+  const start = new Date(event.date);
+  return (event.endDate ? formatter.formatRange(start, new Date(event.endDate)) : formatter.format(start)) + " IST";
 }
 
 export const EVENTS = [
+  {
+    ...SITE.inauguration,
+    id: "ppgit-inauguration",
+    slug: "ppgit-inauguration",
+    title: "AWS Student Builder Group Inauguration – PPGIT",
+    organizers: [SITE.groupName],
+    image: "/ppgit-inauguration.jpg",
+    description:
+      "The AWS Student Builder Group launch at PPGIT covers cloud basics, student resources and ways to get involved. Open exclusively to PPGIT students, with no AWS experience required.",
+    sections: [{ title: "Agenda", paragraphs: SITE.inauguration.agenda }],
+  },
   {
     id: "techno-kreaticon-4",
     slug: "techno-kreaticon-4",
@@ -15,6 +33,7 @@ export const EVENTS = [
     status: "past",
     venue: "Coimbatore, Tamil Nadu",
     organizers: [CYBERZEN.name],
+    image: "/techno-kreaticon-4.jpg",
     videoUrl: "/techno-kreaticon-4.mp4?v=8437",
     sections: [
       {

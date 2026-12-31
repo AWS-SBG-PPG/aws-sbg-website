@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FAQS, PILLARS, ROADMAP, SITE, TIMELINE } from "../data/site.js";
 import { TEAM } from "../data/team.js";
 import { POSTS } from "../data/posts.js";
-import { EVENTS } from "../data/events.js";
+import { EVENTS, eventSchedule, isPastEvent } from "../data/events.js";
 import { GALLERY } from "../data/gallery.js";
 import {
   JoinForm,
@@ -23,24 +23,21 @@ function EmptyState({ children }) {
 
 export function InaugurationSection() {
   const [remaining, setRemaining] = useState(null);
-  const timestamp = SITE.inauguration.date
-    ? new Date(SITE.inauguration.date).getTime()
-    : Number.NaN;
-  const displayDate = Number.isFinite(timestamp)
-    ? new Date(timestamp).toLocaleString(undefined, {
-        dateStyle: "long",
-        timeStyle: "short",
-      })
-    : "To be announced";
+  const timestamp = Date.parse(SITE.inauguration.date);
+  const displayDate = eventSchedule(SITE.inauguration);
 
   useEffect(() => {
     if (!Number.isFinite(timestamp)) return undefined;
 
     const updateCountdown = () => {
+      if (isPastEvent(SITE.inauguration)) {
+        setRemaining({ ended: true });
+        window.clearInterval(intervalId);
+        return;
+      }
       const difference = timestamp - Date.now();
       if (difference <= 0) {
-        setRemaining({ live: true });
-        window.clearInterval(intervalId);
+        setRemaining((current) => current?.live ? current : { live: true });
         return;
       }
 
@@ -58,7 +55,7 @@ export function InaugurationSection() {
   }, [timestamp]);
 
   const agenda = SITE.inauguration.agenda;
-  if (!Number.isFinite(timestamp)) return null;
+  if (remaining?.ended || isPastEvent(SITE.inauguration)) return null;
 
   const calendarHref = SITE.inauguration.date
     ? `data:text/calendar;charset=utf-8,${encodeURIComponent(
@@ -68,6 +65,7 @@ export function InaugurationSection() {
           "PRODID:-//AWS Student Builder Group PPGIT//Inauguration//EN",
           "BEGIN:VEVENT",
           `DTSTART:${new Date(timestamp).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+          `DTEND:${new Date(SITE.inauguration.endDate).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
           `SUMMARY:${SITE.groupName} Inauguration`,
           `LOCATION:${SITE.inauguration.venue}`,
           "END:VEVENT",
@@ -80,12 +78,11 @@ export function InaugurationSection() {
     <Section id="inauguration" className="inauguration">
       <div className="section-heading">
         <div>
-          <div className="eyebrow">Coming soon / inauguration</div>
+          <div className="eyebrow">Group inauguration</div>
           <h2>Our first<br />chapter.</h2>
         </div>
         <p className="heading-aside">
-          The group is getting ready to welcome its first builders. Details will
-          be shared here as soon as they are confirmed.
+          Join us for the launch of the AWS Student Builder Group at PPGIT. This session is for PPGIT students of all experience levels.
         </p>
       </div>
       <div className="inauguration-grid">
@@ -107,7 +104,7 @@ export function InaugurationSection() {
               ))}
             </div>
           ) : (
-            <p className="countdown-tbd">Date and time to be announced</p>
+            <p className="countdown-tbd">Group inauguration</p>
           )}
           <div className="inauguration-details">
             <span><strong>When</strong>{displayDate}</span>
@@ -121,8 +118,8 @@ export function InaugurationSection() {
             <p className="inauguration-note">Agenda coming soon.</p>
           )}
           <div className="hero-actions">
-            <a className="button-dark" href={SITE.registrationUrl} target="_blank" rel="noreferrer">
-              Register interest <span aria-hidden="true">↗</span>
+            <a className="button-dark" href={SITE.inauguration.meetupUrl} target="_blank" rel="noreferrer">
+              RSVP on Meetup <span aria-hidden="true">↗</span>
             </a>
             {calendarHref && (
               <a className="button-light" href={calendarHref} download="ppgit-sbg-inauguration.ics">
@@ -269,7 +266,7 @@ export function JoinSection() {
         <JoinForm />
         <aside className="contact-aside">
           <h3>Stay in the loop</h3>
-          <p>Get a note when the inauguration and first activities are announced.</p>
+          <p>Get updates about upcoming activities.</p>
           <NewsletterForm />
           <a className="join-link" href={SITE.registrationUrl} target="_blank" rel="noreferrer">
             <span>Join the WhatsApp community</span><span aria-hidden="true">↗</span>
@@ -500,7 +497,7 @@ const SEARCH_ITEMS = [
   ["About", "#about"],
   ["CyberZen", "#cyberzen"],
   ["Learning roadmap", "#learn"],
-  ...(Number.isFinite(Date.parse(SITE.inauguration.date)) ? [["Inauguration", "#inauguration"]] : []),
+  ...(!isPastEvent(SITE.inauguration) ? [["Inauguration", "#inauguration"]] : []),
   ["AWS Builder Center", SITE.builderUrl],
   ["AWS Builder ID sign in", SITE.builderSignInUrl],
   ["Upcoming events", "#events"],
