@@ -66,6 +66,9 @@ export default function EventsSection() {
                 </div>
                 <div className="event-type">
                   <span>{event.venue || (event.online ? "Online" : "Venue TBA")}</span>
+                  {!event.meetupUrl && !isPastEvent(event) && (
+                    <a className="event-registration" href={`/events/${encodeURIComponent(event.slug)}`}>View details →</a>
+                  )}
                   {event.meetupUrl && (
                     <a className="event-registration" href={event.meetupUrl} target="_blank" rel="noreferrer">
                       {filter === "past" ? "View on Meetup" : "RSVP on Meetup"} ↗

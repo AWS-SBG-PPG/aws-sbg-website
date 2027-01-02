@@ -112,12 +112,22 @@ export default function EventDetailPage({ event }) {
         ) : (
           event.description && <p className="event-detail-description">{event.description}</p>
         )}
-        {event.sections?.map(({ title, paragraphs }) => (
+        {event.sections?.map(({ title, paragraphs, items }) => (
           <section className="event-detail-section" key={title}>
             <h2>{title}</h2>
-            {paragraphs.map((paragraph) => (
+            {paragraphs?.map((paragraph) => (
               <p className="event-detail-description" key={paragraph}>{paragraph}</p>
             ))}
+            {items && (
+              <ul>
+                {items.map(([label, detail, services]) => (
+                  <li key={label}>
+                    <strong>{label}</strong> — {detail}
+                    {services && <div>Suggested tools · {services}</div>}
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         ))}
         {event.tags?.length > 0 && (
